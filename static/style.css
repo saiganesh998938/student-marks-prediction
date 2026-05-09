@@ -1,0 +1,17 @@
+body{
+    font-family: Arial;
+    text-align:center;
+    margin-top:50px;
+}
+
+input{
+    padding:8px;
+    margin:5px;
+}
+
+button{
+    padding:10px 20px;
+    background-color:green;
+    color:white;
+    border:none;
+}

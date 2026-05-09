@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Student Study Behaviour Analysis</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+transition:0.4s;
+}
+
+.dark{
+background:#1e1e2f;
+color:white;
+}
+
+.container{
+background:white;
+padding:30px;
+width:420px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+animation:fadeIn 1s ease;
+}
+
+.dark .container{
+background:#2b2b3d;
+}
+
+h2{
+text-align:center;
+}
+
+label{
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#667eea;
+color:white;
+font-size:15px;
+border-radius:6px;
+cursor:pointer;
+margin-top:5px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.toggle{
+background:#333;
+margin-bottom:10px;
+}
+
+.result{
+margin-top:15px;
+padding:10px;
+background:#eef2ff;
+border-radius:8px;
+text-align:center;
+animation:pop 0.5s;
+}
+
+.dark .result{
+background:#444;
+}
+
+canvas{
+margin-top:20px;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(-20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes pop{
+from{transform:scale(0.8);}
+to{transform:scale(1);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<button class="toggle" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+
+<h2>Student Study Behaviour Analysis</h2>
+
+<form onsubmit="analyzeStudent(); return false;">
+
+<label>Study Hours</label> <input type="number" id="study" required>
+
+<label>Sleep Hours</label> <input type="number" id="sleep" required>
+
+<label>Attendance (%)</label> <input type="number" id="attendance" required>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+<div id="resultBox" class="result" style="display:none"></div>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+<script>
+
+let chart
+
+function analyzeStudent(){
+
+let study=parseFloat(document.getElementById("study").value)
+let sleep=parseFloat(document.getElementById("sleep").value)
+let attendance=parseFloat(document.getElementById("attendance").value)
+
+let score=(study*5)+(sleep*2)+(attendance*0.5)
+
+let recommendation=""
+
+if(score>80){
+recommendation="🤖 AI Recommendation: Excellent Study Pattern"
+}
+else if(score>50){
+recommendation="🤖 AI Recommendation: Average Study Pattern"
+}
+else{
+recommendation="🤖 AI Recommendation: Poor Study Pattern"
+}
+
+document.getElementById("resultBox").style.display="block"
+document.getElementById("resultBox").innerHTML=recommendation
+
+drawChart(study,sleep,attendance)
+
+}
+
+function drawChart(study,sleep,attendance){
+
+let ctx=document.getElementById("chart")
+
+if(chart){
+chart.destroy()
+}
+
+chart=new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Study Hours','Sleep Hours','Attendance'],
+datasets:[{
+label:'Student Behaviour',
+data:[study,sleep,attendance],
+backgroundColor:[
+'#667eea',
+'#42c9a5',
+'#f6ad55'
+]
+}]
+},
+options:{
+responsive:true
+}
+})
+
+}
+
+function toggleDarkMode(){
+document.body.classList.toggle("dark")
+}
+
+</script>
+
+</body>
+</html>
